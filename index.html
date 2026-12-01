@@ -132,7 +132,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .camfx .card,.camfx .seat,.camfx .bet,.camfx #pot,.camfx #dbtn,.camfx .val{transition:none!important}
 
 /* Obere Leiste */
-#topbar{position:absolute;left:0;right:0;top:0;height:58px;display:flex;align-items:center;gap:16px;padding:0 14px 0 20px;
+#topbar,#bar{display:none!important}
+body.in-game #topbar,body.in-game #bar{display:flex!important}
+#topbar{position:fixed;left:0;right:0;top:0;height:calc(58px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)!important;display:flex;align-items:center;gap:16px;padding:0 14px 0 20px;
   background:#0c0d0c;border-bottom:1px solid var(--line);z-index:100}
 .tb-left{flex:1;display:flex;flex-direction:column-reverse;align-items:flex-start;justify-content:center;gap:4px;min-width:0;white-space:nowrap;overflow:hidden}
 .pill{display:inline-flex;align-items:baseline;gap:6px;font:700 11px/1 var(--font-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--text-3)}
@@ -149,6 +151,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 #menu button{display:flex;align-items:center;gap:12px;height:50px;padding:0 14px;border-radius:10px;font:600 16px var(--font-ui);color:var(--text);text-align:left}
 #menu button:active{background:var(--panel-3)}
 #menu #btn-leave{color:var(--red-tx)}
+#menu .ver{padding:8px 14px 4px;font:600 11px var(--font-ui);letter-spacing:.08em;color:var(--text-3);border-top:1px solid var(--line);margin-top:4px}
 #chat-badge{position:absolute;right:-6px;top:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--red);color:#fff;
   font:800 12px/20px var(--font-ui);font-style:normal;display:none;box-shadow:0 2px 4px rgba(0,0,0,.5)}
 #chat-badge.on{display:block}
@@ -246,7 +249,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 @keyframes bigwin{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-58%) scale(1.03)}}
 
 /* Steuerleiste unten */
-#bar{position:absolute;left:0;right:0;bottom:0;height:118px;display:flex;align-items:center;gap:20px;padding:0 20px;z-index:100;
+#bar{position:fixed;left:0;right:0;bottom:0;height:calc(118px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)!important;display:flex;align-items:center;gap:20px;padding:0 20px;z-index:100;
   background:rgba(9,10,9,.96);border-top:1px solid var(--line);transition:box-shadow .3s,border-color .3s}
 #bar.myturn{border-top:2px solid var(--gold);background:rgba(20,18,12,.97)}
 #me-info{width:224px;flex:none;line-height:1.25}
@@ -380,24 +383,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;heigh
     <div id="banner"></div>
     <div id="layer-fx"></div>
 
-    <div id="topbar">
-      <div class="tb-left"><span class="pill">Raum <span id="tb-code"></span></span><span id="tb-info"></span></div>
-      <div class="tb-emo">
-        <button data-e="👍">👍</button><button data-e="😂">😂</button><button data-e="😱">😱</button><button data-e="🔥">🔥</button><button data-e="💀">💀</button>
-      </div>
-      <div class="tb-right">
-        <div class="viewseg hidden" id="btn-view" role="group" aria-label="Kamera"><button data-m="seat">Mein Platz</button><button data-m="top">Überblick</button></div>
-        <button class="ibtn" id="btn-sound" aria-label="Ton an/aus"><svg class="i i-on" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="i i-off" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
-        <button class="ibtn" id="btn-chat" aria-label="Chat"><svg class="i" viewBox="0 0 24 24"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5v-3.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z"/></svg><i id="chat-badge"></i></button>
-        <button class="ibtn" id="btn-menu" aria-label="Menü"><svg class="i" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></svg></button>
-        <div id="menu" class="hidden">
-          <button id="btn-end" class="hidden"><svg class="i" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.5h12l-2.5 4 2.5 4H5"/></svg>Spiel beenden</button>
-          <button id="btn-leave"><svg class="i" viewBox="0 0 24 24"><path d="M14 4.5h4.5A1.5 1.5 0 0 1 20 6v12a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h10"/></svg>Tisch verlassen</button>
-        </div>
-      </div>
-    </div>
-
-    <div id="bar"><div id="me-info"></div><div id="controls"></div></div>
 
     <div id="chat">
       <div class="chat-in">
@@ -412,6 +397,26 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;heigh
 
   <div id="toast"></div>
 </div>
+<!-- Leisten liegen außerhalb der Bühne: immer in echter iPad-Auflösung, über die volle Breite -->
+<div id="topbar">
+  <div class="tb-left"><span class="pill">Raum <span id="tb-code"></span></span><span id="tb-info"></span></div>
+  <div class="tb-emo">
+    <button data-e="👍">👍</button><button data-e="😂">😂</button><button data-e="😱">😱</button><button data-e="🔥">🔥</button><button data-e="💀">💀</button>
+  </div>
+  <div class="tb-right">
+    <div class="viewseg hidden" id="btn-view" role="group" aria-label="Kamera"><button data-m="seat">Mein Platz</button><button data-m="top">Überblick</button></div>
+    <button class="ibtn" id="btn-sound" aria-label="Ton an/aus"><svg class="i i-on" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="i i-off" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    <button class="ibtn" id="btn-chat" aria-label="Chat"><svg class="i" viewBox="0 0 24 24"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5v-3.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z"/></svg><i id="chat-badge"></i></button>
+    <button class="ibtn" id="btn-menu" aria-label="Menü"><svg class="i" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></svg></button>
+    <div id="menu" class="hidden">
+      <button id="btn-end" class="hidden"><svg class="i" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.5h12l-2.5 4 2.5 4H5"/></svg>Spiel beenden</button>
+      <button id="btn-leave"><svg class="i" viewBox="0 0 24 24"><path d="M14 4.5h4.5A1.5 1.5 0 0 1 20 6v12a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h10"/></svg>Tisch verlassen</button>
+      <div class="ver">Grand Casino · Version 2.4</div>
+    </div>
+  </div>
+</div>
+
+<div id="bar"><div id="me-info"></div><div id="controls"></div></div>
 <div id="rotate"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Bitte das iPad quer halten</div>
 <script>
 /* #####################################################################
@@ -1282,8 +1287,7 @@ function fitStage() {
   const tx = il + (W - 1180 * s) / 2, ty = it + (H - 820 * s) / 2, st = $('#stage');
   if ('zoom' in st.style) { st.style.transform = 'none'; st.style.zoom = s; st.style.left = (tx / s) + 'px'; st.style.top = (ty / s) + 'px'; }
   else st.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
-  const y1 = ty + 58 * s, y2 = ty + 702 * s;                              // Ränder neben der Bühne farblich weiterführen
-  document.body.style.background = `linear-gradient(#0c0d0c 0,#0c0d0c ${y1}px,#040404 ${y1}px,#040404 ${y2}px,#090a09 ${y2}px)`;
+  document.body.style.background = '#040404';
   if (typeof View !== 'undefined') View.resize(s);
 }
 
@@ -1291,6 +1295,7 @@ const App = {
   screen: 'start', chatOpen: false, unread: 0, lastEmote: 0, busy: false,
   show(name) {
     for (const s of ['start', 'lobby', 'game']) $('#scr-' + s).classList.toggle('on', s === name);
+    document.body.classList.toggle('in-game', name === 'game');
     if (name !== 'game') { this.chatOpen = false; $('#chat').classList.remove('open'); }
     this.screen = name;
   },
