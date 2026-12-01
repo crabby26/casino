@@ -304,6 +304,21 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;heigh
 #toast{position:absolute;left:50%;top:72px;transform:translate(-50%,-14px);opacity:0;z-index:200;padding:12px 22px;border-radius:12px;
   background:var(--panel-3);border:1px solid var(--line-2);font:600 17px var(--font-ui);transition:all .3s var(--ease);pointer-events:none;white-space:nowrap;box-shadow:var(--sh-2)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+/* Karten groß */
+#btn-big{position:absolute;transform:translate(-50%,-50%);z-index:70;display:flex;align-items:center;gap:8px;height:46px;padding:0 16px 0 12px;border-radius:23px;
+  background:rgba(9,10,9,.92);border:1px solid var(--line-2);color:var(--gold-hi);font:700 15px var(--font-ui);box-shadow:var(--sh-1);white-space:nowrap}
+#btn-big:active{background:var(--panel-3)}
+#bigcards{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;perspective:1400px;
+  background:rgba(4,5,4,0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:background-color .25s,backdrop-filter .25s,-webkit-backdrop-filter .25s}
+#bigcards.on{background:rgba(4,5,4,.8);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#bigcards .bc-row{display:flex;gap:48px;transform-style:preserve-3d;transition:transform .18s ease-out}
+.bc-hand{display:flex;gap:26px}.bc-hand.many{gap:0}.bc-hand.many .bc-card+.bc-card{margin-left:-120px}
+.bc-card{width:min(240px,24vw);aspect-ratio:256/368;border-radius:16px;overflow:hidden;box-shadow:0 26px 50px rgba(0,0,0,.6);opacity:0;transform:translateY(40px) rotateY(-70deg) scale(.7)}
+#bigcards.on .bc-card{animation:bcin .55s var(--ease) forwards}
+@keyframes bcin{to{opacity:1;transform:none}}
+.bc-card canvas{width:100%;height:100%;display:block}
+.bc-hint{font:600 15px var(--font-ui);color:var(--text-2);letter-spacing:.03em;opacity:0;transition:opacity .3s .3s}
+#bigcards.on .bc-hint{opacity:1}
 #rotate{position:fixed;inset:0;z-index:999;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px;
   background:var(--bg);color:var(--gold-hi);font:700 30px var(--font-display);text-align:center;padding:40px}
 #rotate svg{width:84px;height:84px;stroke:var(--gold);stroke-width:1.4;fill:none;animation:rot 2.2s ease-in-out infinite}
@@ -382,6 +397,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;heigh
     <div id="dbtn" class="hidden">D</div>
     <div id="banner"></div>
     <div id="layer-fx"></div>
+    <button id="btn-big" class="hidden" aria-label="Eigene Karten groß anzeigen"><svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="5" width="7.5" height="11" rx="1.5"/><rect x="13" y="8" width="7.5" height="11" rx="1.5"/></svg><span>Karten groß</span></button>
 
 
     <div id="chat">
@@ -411,12 +427,13 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;heigh
     <div id="menu" class="hidden">
       <button id="btn-end" class="hidden"><svg class="i" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.5h12l-2.5 4 2.5 4H5"/></svg>Spiel beenden</button>
       <button id="btn-leave"><svg class="i" viewBox="0 0 24 24"><path d="M14 4.5h4.5A1.5 1.5 0 0 1 20 6v12a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h10"/></svg>Tisch verlassen</button>
-      <div class="ver">Grand Casino · Version 2.5</div>
+      <div class="ver">Grand Casino · Version 2.6</div>
     </div>
   </div>
 </div>
 
 <div id="bar"><div id="me-info"></div><div id="controls"></div></div>
+<div id="bigcards" class="hidden"><div class="bc-row"></div><div class="bc-hint">Antippen zum Schließen · Finger bewegen zum Kippen</div></div>
 <div id="rotate"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>Bitte das iPad quer halten</div>
 <script>
 /* #####################################################################
@@ -1355,6 +1372,7 @@ const App = {
     $('#btn-menu').onclick = e => { e.stopPropagation(); $('#menu').classList.toggle('hidden'); };
     document.addEventListener('click', e => { if (!e.target.closest('#btn-menu')) $('#menu').classList.add('hidden'); });
     View.init();
+    BigCards.init();
     fitStage();
   },
   saved() { try { const r = JSON.parse(localStorage.getItem('gc_room') || 'null'); return r && Date.now() - r.t < 8 * 3600e3 ? r : null; } catch (e) { return null; } },
@@ -1465,7 +1483,7 @@ const App = {
    TISCH: Sitzplätze, Karten, Chips, Steuerung, Effekte
    ===================================================================== */
 const SLOTS = {   // s = Sitz, c = Karten, b = Einsatz
-  B:  { s: [590, 640], c: [590, 535], b: [590, 462] },
+  B:  { s: [590, 640], c: [590, 535], b: [590, 440] },
   BL: { s: [215, 585], c: [300, 492], b: [385, 430] },
   L:  { s: [108, 362], c: [248, 362], b: [345, 372] },
   TL: { s: [300, 128], c: [300, 226], b: [385, 292] },
@@ -1499,6 +1517,8 @@ const Table = {
   pendingBet: 0, betRound: -1, raiseTo: 0, locked: false, lastTickSec: -1,
   init() { requestAnimationFrame(() => this.loop()); },
   reset() {
+    if (View.clearCards) View.clearCards();
+    BigCards.hide();
     for (const l of ['#layer-cards', '#layer-bets', '#layer-seats', '#layer-fx']) $(l).innerHTML = '';
     this.cards.clear(); this.bets.clear(); this.vals.clear(); this.seats.clear();
     this.pub = null; this.lastEv = -1; this.ctrlKey = ''; this.overKey = ''; this.bannerMsg = ''; this.turnKey = '';
@@ -1514,6 +1534,7 @@ const Table = {
     this.slotOf = {}; for (let k = 0; k < n; k++) this.slotOf[pub.seats[(me + k) % n]] = SLOTS[lay[k]];
     this.renderStatic(pub); this.renderCards(pub); this.renderSeats(pub); this.renderBets(pub);
     this.renderControls(pub); this.playEvents(pub); this.renderOver(pub);
+    BigCards.sync(pub);
   },
   timerOf(pub, id) {
     const p = pub.P[id];
@@ -1530,7 +1551,7 @@ const Table = {
     $('#felt-text').style.top = (pk ? 340 : 310) + 'px';
     $('#felt-text').textContent = pk ? "GRAND CASINO\nTEXAS HOLD'EM · NO LIMIT" : 'BLACKJACK ZAHLT 3 ZU 2\nDEALER ZIEHT BIS 16 · STEHT AB 17';
     $('#shoe').classList.toggle('hidden', pk); $('#dealer-lbl').classList.toggle('hidden', pk);
-    $('#banner').style.top = Math.max(150, Math.min(600, View.p(590, pk ? 430 : 330)[1])) + 'px';
+    $('#banner').style.top = Math.max(150, Math.min(600, View.p(590, pk ? 238 : 330)[1])) + 'px';
     $('#tb-info').textContent = pk ? `Texas Hold'em · Hand ${pub.handNo || 0} · Blinds ${fmt(pub.sb)} / ${fmt(pub.bb)}`
       : `Blackjack · Mindesteinsatz ${fmt(pub.minBet)}`;
     // Pot
@@ -1563,7 +1584,7 @@ const Table = {
       const res = pub.phase === 'showdown' && pub.results ? pub.results.pots.filter(r => !r.single) : [];
       const hl = new Set(res.length ? res[0].best : []);
       const sd = hl.size > 0;
-      (pub.board || []).forEach((c, i) => items.push({ key: `b${pub.handNo}_${i}`, c, x: 590 + (i - 2) * 68, y: 345, s: 1, r: 0, hl: hl.has(c), dim: sd && !hl.has(c) }));
+      (pub.board || []).forEach((c, i) => items.push({ key: `b${pub.handNo}_${i}`, c, x: 590 + (i - 2) * 78, y: 345, s: 1, r: 0, lift: 1, hl: hl.has(c), dim: sd && !hl.has(c) }));
       for (const id of pub.seats) {
         const p = pub.P[id], sl = this.slotOf[id], isMe = id === Net.myId;
         if (!p.inHand) continue;
@@ -1574,14 +1595,14 @@ const Table = {
         const s = isMe ? 1.2 : 0.8, dx = isMe ? 38 : 26;
         for (let k = 0; k < 2; k++) {
           const c = hole ? hole[k] : -1;
-          items.push({ key: `h${pub.handNo}_${id}_${k}`, c, x: sl.c[0] + (k ? dx : -dx), y: sl.c[1] + (k ? 2 : 0), s, r: k ? 6 : -6, z: k,
+          items.push({ key: `h${pub.handNo}_${id}_${k}`, c, x: sl.c[0] + (k ? dx : -dx), y: sl.c[1] + (k ? 2 : 0), s, r: k ? 6 : -6, z: k, lift: isMe ? 1 : 0,
             hl: hl.has(c) && !p.folded, dim: p.folded });
         }
       }
       this.syncCards(items, [590, 40]);
     } else {
       const d = pub.dealer.cards, nd = d.length;
-      d.forEach((c, i) => items.push({ key: `d${pub.round}_${i}`, c, x: 590 - (nd - 1) * 18 + i * 36, y: 170, s: 0.95, r: 0, z: i }));
+      d.forEach((c, i) => items.push({ key: `d${pub.round}_${i}`, c, x: 590 - (nd - 1) * 18 + i * 36, y: 170, s: 0.95, r: 0, z: i, lift: 1 }));
       if (nd) {
         const known = d.filter(c => c >= 0), v = Logic.bjValue(known).t;
         vals.push({ key: 'dv', x: 590, y: 232, text: (pub.dealer.hidden ? v + ' + ?' : (v > 21 ? 'Bust ' + v : (Logic.isBJ(d) ? 'Blackjack' : v))), cls: v > 21 ? 'bust' : '' });
@@ -1596,7 +1617,7 @@ const Table = {
         hands.forEach((hd, hi) => {
           hd.cards.forEach((c, j) => {
             const occ = seen[c] = (seen[c] || 0) + 1;
-            items.push({ key: `p${pub.round}_${id}_${c}_${occ}`, c, x: x0 + w / 2 + j * off, y: sl.c[1] - j * 2, s, r: 0, z: j });
+            items.push({ key: `p${pub.round}_${id}_${c}_${occ}`, c, x: x0 + w / 2 + j * off, y: sl.c[1] - j * 2, s, r: 0, z: j, lift: isMe ? 1 : 0 });
           });
           const cx = x0 + widths[hi] / 2; this.handPos[id][hi] = [cx, sl.c[1]];
           const bv = Logic.bjValue(hd.cards);
@@ -1618,6 +1639,10 @@ const Table = {
     this.syncVals(vals);
   },
   syncCards(items, origin) {
+    if (View.on3D) {                                                     // 3D-Karten statt flacher Bilder
+      if (this.cards.size) { for (const el of this.cards.values()) el.remove(); this.cards.clear(); }
+      View.syncCards3D(items, origin); return;
+    }
     const seen = new Set(); let nNew = 0;
     for (const it of items) {
       seen.add(it.key);
@@ -2138,7 +2163,7 @@ const View = {
     x.textAlign = 'center'; x.textBaseline = 'middle';
     if (game === 'pk') {
       x.lineWidth = 3; x.strokeStyle = gold(0.55);
-      for (let i = -2; i <= 2; i++) { const [cx, cy] = L(590 + i * 68, 345); this.rrect(x, cx - 33 * S, cy - 46 * S, 66 * S, 92 * S, 8 * S); x.stroke(); }
+      for (let i = -2; i <= 2; i++) { const [cx, cy] = L(590 + i * 78, 345); this.rrect(x, cx - 38 * S, cy - 54 * S, 76 * S, 108 * S, 8 * S); x.stroke(); }
       x.fillStyle = gold(0.42); x.font = `bold ${30 * S}px Georgia, serif`;
       let [tx, ty] = L(590, 432); x.fillText('G R A N D   C A S I N O', tx, ty);
       x.font = `${15 * S}px Georgia, serif`; [tx, ty] = L(590, 459); x.fillText("TEXAS HOLD'EM  ·  NO LIMIT", tx, ty);
@@ -2193,6 +2218,7 @@ const View = {
       if (App.screen === 'game' && Net.pub) Table.render();
       if (t >= 1) { this.anim = null; this._cur = null; setTimeout(() => document.body.classList.remove('camfx'), 30); }
     }
+    if (this.stepCards && this.stepCards()) this.dirty = true;
     if (this.dirty && App.screen === 'game') { this.dirty = false; this.renderer.render(this.scene, this.cam); }
   },
   resize(scale) {
@@ -2216,6 +2242,261 @@ const View = {
     return this.p(x + dx / d * push, y + dy / d * push);
   },
   cs(k) { return Math.max(0.72, Math.min(1.3, k)); }   // Karten nie zu klein / zu groß
+};
+
+/* =====================================================================
+   KARTEN-GRAFIK (per Canvas gezeichnet – auch ohne 3D nutzbar)
+   ===================================================================== */
+const CardArt = {
+  suit(x, su, cx, cy, s) {                       // s = Höhe in Pixeln; 0 ♠, 1 ♥, 2 ♦, 3 ♣
+    x.save(); x.translate(cx, cy); x.scale(s / 100, s / 100); x.beginPath();
+    if (su === 2) { x.moveTo(0, -50); x.lineTo(38, 0); x.lineTo(0, 50); x.lineTo(-38, 0); x.closePath(); }
+    else if (su === 1) {
+      x.moveTo(0, 46); x.bezierCurveTo(-62, 2, -54, -48, -25, -48); x.bezierCurveTo(-9, -48, 0, -37, 0, -26);
+      x.bezierCurveTo(0, -37, 9, -48, 25, -48); x.bezierCurveTo(54, -48, 62, 2, 0, 46); x.closePath();
+    } else if (su === 0) {
+      x.moveTo(0, -50); x.bezierCurveTo(-62, -4, -54, 32, -25, 32); x.bezierCurveTo(-13, 32, -5, 26, -3, 19);
+      x.lineTo(-12, 50); x.lineTo(12, 50); x.lineTo(3, 19); x.bezierCurveTo(5, 26, 13, 32, 25, 32);
+      x.bezierCurveTo(54, 32, 62, -4, 0, -50); x.closePath();
+    } else {
+      x.moveTo(23, -24); x.arc(0, -24, 23, 0, Math.PI * 2);
+      x.moveTo(1, 10); x.arc(-22, 10, 23, 0, Math.PI * 2);
+      x.moveTo(45, 10); x.arc(22, 10, 23, 0, Math.PI * 2);
+      x.moveTo(4, 8); x.lineTo(13, 50); x.lineTo(-13, 50); x.lineTo(-4, 8); x.closePath();
+    }
+    x.fill(); x.restore();
+  },
+  face(c, k) {                                   // Vorderseite, 256×368 Grundgröße mal k
+    const cv = document.createElement('canvas'); cv.width = Math.round(256 * k); cv.height = Math.round(368 * k);
+    const x = cv.getContext('2d'); x.scale(k, k);
+    const r = c >> 2, su = c & 3, red = su === 1 || su === 2, col = red ? '#c4122f' : '#16161a', R = Logic.RANKS[r];
+    x.fillStyle = '#fbf8f1'; x.fillRect(0, 0, 256, 368);
+    const g = x.createLinearGradient(0, 0, 256, 368); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(170,150,110,.14)');
+    x.fillStyle = g; x.fillRect(0, 0, 256, 368);
+    x.strokeStyle = 'rgba(0,0,0,.14)'; x.lineWidth = 3; x.strokeRect(1.5, 1.5, 253, 365);
+    x.fillStyle = col; x.textAlign = 'center'; x.textBaseline = 'middle';
+    const corner = () => {                       // Großdruck-Ecke: Wert und Farbe sehr groß
+      x.font = `800 ${R === '10' ? 84 : 104}px Manrope, "Helvetica Neue", Arial, sans-serif`;
+      x.fillText(R, R === '10' ? 58 : 50, 66); CardArt.suit(x, su, 50, 150, 62);
+    };
+    corner(); x.save(); x.translate(256, 368); x.rotate(Math.PI); corner(); x.restore();
+    if (r >= 9 && r <= 11) {                     // Bube, Dame, König: Medaillon mit Goldrand
+      x.beginPath(); x.arc(128, 184, 40, 0, Math.PI * 2);
+      x.fillStyle = red ? 'rgba(196,18,47,.08)' : 'rgba(22,22,26,.07)'; x.fill();
+      x.strokeStyle = '#c9a13f'; x.lineWidth = 4; x.stroke();
+      x.fillStyle = col; x.font = '700 66px "Cormorant Garamond", Georgia, serif'; x.fillText(R, 128, 188);
+    } else CardArt.suit(x, su, 128, 184, r === 12 ? 90 : 70);
+    return cv;
+  },
+  back(k) {                                      // Rückseite: Dunkelrot mit Goldrahmen
+    const cv = document.createElement('canvas'); cv.width = Math.round(256 * k); cv.height = Math.round(368 * k);
+    const x = cv.getContext('2d'); x.scale(k, k);
+    x.fillStyle = '#f3ede0'; x.fillRect(0, 0, 256, 368);
+    x.fillStyle = '#6a0e1c'; x.fillRect(12, 12, 232, 344);
+    x.save(); x.beginPath(); x.rect(24, 24, 208, 320); x.clip();
+    x.strokeStyle = 'rgba(217,182,96,.3)'; x.lineWidth = 1.6;
+    for (let i = -380; i < 400; i += 17) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 368, 368); x.stroke(); x.beginPath(); x.moveTo(i + 368, 0); x.lineTo(i, 368); x.stroke(); }
+    x.restore();
+    x.strokeStyle = '#d9b660'; x.lineWidth = 3; x.strokeRect(22, 22, 212, 324);
+    x.save(); x.translate(128, 184); x.rotate(Math.PI / 4);
+    x.fillStyle = '#6a0e1c'; x.fillRect(-36, -36, 72, 72); x.strokeStyle = '#d9b660'; x.lineWidth = 3; x.strokeRect(-36, -36, 72, 72); x.strokeRect(-25, -25, 50, 50);
+    x.restore();
+    return cv;
+  }
+};
+
+/* =====================================================================
+   3D-KARTEN: fliegen aus Schlitten/Deck auf ihren Platz und drehen sich um.
+   Zeigt nur, was der Spielzustand vorgibt (Liste kommt von Table.renderCards).
+   ===================================================================== */
+Object.assign(View, {
+  cards3: null, dying: [],
+  initCards() {
+    const T = this.T, w = 0.6, h = 0.86, r = 0.05, s = new T.Shape();
+    s.moveTo(-w / 2 + r, -h / 2); s.lineTo(w / 2 - r, -h / 2); s.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r);
+    s.lineTo(w / 2, h / 2 - r); s.quadraticCurveTo(w / 2, h / 2, w / 2 - r, h / 2); s.lineTo(-w / 2 + r, h / 2);
+    s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r); s.lineTo(-w / 2, -h / 2 + r); s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
+    const g = new T.ShapeGeometry(s, 5), p = g.attributes.position, uv = g.attributes.uv;
+    for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + w / 2) / w, (p.getY(i) + h / 2) / h);
+    this.cardGeo = g; this.faceTex = {}; this.cards3 = new Map(); this.dying = [];
+    this.backMat = new T.MeshStandardMaterial({ map: this.tex(CardArt.back(1.5)), roughness: 0.4, metalness: 0.05 });
+    this.blankMat = new T.MeshStandardMaterial({ color: 0xf4efe4, roughness: 0.4 });
+    this.cardRoot = new T.Group(); this.scene.add(this.cardRoot);
+  },
+  faceMat(c) {
+    if (!this.faceTex[c]) this.faceTex[c] = this.tex(CardArt.face(c, 1.5));
+    return new this.T.MeshStandardMaterial({ map: this.faceTex[c], roughness: 0.36, metalness: 0, emissive: 0x161616 });
+  },
+  makeCard() {
+    const T = this.T, o = new T.Group(), lay = new T.Group(), inner = new T.Group();
+    lay.rotation.x = -Math.PI / 2; lay.add(inner); o.add(lay);
+    const front = new T.Mesh(this.cardGeo, this.blankMat); front.position.z = 0.002; front.castShadow = true;
+    const back = new T.Mesh(this.cardGeo, this.backMat); back.rotation.y = Math.PI; back.position.z = -0.002; back.castShadow = true;
+    inner.add(front, back);
+    o.userData = { inner, lay, front, c: -2, mv: null, fl: null };
+    this.cardRoot.add(o); return o;
+  },
+  setFace(o, c) {
+    const u = o.userData;
+    if (u.front.material !== this.blankMat) u.front.material.dispose();
+    u.front.material = this.faceMat(c); u.c = c;
+  },
+  syncCards3D(items, origin) {
+    if (!this.cards3) this.initCards();
+    const now = performance.now(), seen = new Set();
+    const O = { x: (origin[0] - 590) / 100, y: 0.9, z: (origin[1] - 380) / 100 };
+    let nNew = 0;
+    for (const it of items) {
+      seen.add(it.key);
+      const s = it.s * (it.key[0] === 'b' ? 1.2 : 1.08), tilt = it.lift && it.c >= 0 ? 0.3 : 0;
+      const tgt = { x: (it.x - 590) / 100, y: 0.012 + (it.z || 0) * 0.007 + (it.hl ? 0.09 : 0) + 0.43 * s * Math.sin(tilt), z: (it.y - 380) / 100,
+        yaw: -(it.r || 0) * Math.PI / 180, s, tilt };
+      let o = this.cards3.get(it.key);
+      if (!o) {
+        o = this.makeCard(); this.cards3.set(it.key, o);
+        const d = nNew++ * 160, u = o.userData;
+        o.position.set(O.x, O.y, O.z); o.rotation.y = 0.7; o.scale.setScalar(tgt.s * 0.85); u.inner.rotation.y = Math.PI; o.visible = false;
+        u.mv = { from: { x: O.x, y: O.y, z: O.z, yaw: 0.7, s: tgt.s * 0.85, tilt: 0 }, to: tgt, t0: now + d, dur: 560, arc: 0.55 };
+        Sound.card(d / 1000);
+        if (it.c >= 0) { this.setFace(o, it.c); u.fl = { from: Math.PI, to: 0, t0: now + d + 470, dur: 440 }; }
+      } else {
+        const u = o.userData, to = u.mv && u.mv.to;
+        if (!to || to.x !== tgt.x || to.y !== tgt.y || to.z !== tgt.z || to.yaw !== tgt.yaw || to.s !== tgt.s || to.tilt !== tgt.tilt) {
+          if (u.mv && !u.mv.done && now < u.mv.t0) u.mv.to = tgt;
+          else u.mv = { from: { x: o.position.x, y: o.position.y, z: o.position.z, yaw: o.rotation.y, s: o.scale.x, tilt: u.lay.rotation.x + Math.PI / 2 }, to: tgt, t0: now, dur: 420, arc: 0 };
+        }
+        if (it.c >= 0 && u.c !== it.c) {
+          this.setFace(o, it.c);
+          const start = u.mv && !u.mv.done ? u.mv.t0 + u.mv.dur - 80 : now;
+          u.fl = { from: u.inner.rotation.y, to: 0, t0: Math.max(now, start), dur: 440 };
+          Sound.flip();
+        }
+      }
+      const fm = o.userData.front.material;
+      if (fm !== this.blankMat) { fm.color.setHex(it.dim ? 0x8c8c8c : 0xffffff); fm.emissive.setHex(it.hl ? 0x4a3608 : 0x161616); }
+    }
+    for (const [k, o] of this.cards3) if (!seen.has(k)) {
+      this.cards3.delete(k);
+      o.userData.fl = null;
+      const lt = o.userData.lay.rotation.x + Math.PI / 2;
+      o.userData.mv = { from: { x: o.position.x, y: o.position.y, z: o.position.z, yaw: o.rotation.y, s: o.scale.x, tilt: lt },
+        to: { x: O.x, y: 1.3, z: O.z, yaw: 0, s: o.scale.x * 0.7, tilt: 0 }, t0: now, dur: 480, arc: 0.25, kill: true };
+      this.dying.push(o);
+    }
+    this.dirty = true;
+  },
+  stepCards() {
+    if (!this.cards3) return false;
+    const now = performance.now(); let active = false;
+    const all = [...this.cards3.values(), ...this.dying];
+    for (const o of all) {
+      const u = o.userData, m = u.mv;
+      if (m && !m.done) {
+        active = true;
+        if (now >= m.t0) {
+          o.visible = true;
+          const t = Math.min(1, (now - m.t0) / m.dur), e = 1 - Math.pow(1 - t, 3);
+          o.position.set(m.from.x + (m.to.x - m.from.x) * e, m.from.y + (m.to.y - m.from.y) * e + Math.sin(Math.PI * t) * m.arc, m.from.z + (m.to.z - m.from.z) * e);
+          o.rotation.y = m.from.yaw + (m.to.yaw - m.from.yaw) * e;
+          o.scale.setScalar(m.from.s + (m.to.s - m.from.s) * e);
+          u.lay.rotation.x = -Math.PI / 2 + (m.from.tilt || 0) + ((m.to.tilt || 0) - (m.from.tilt || 0)) * e;
+          if (t >= 1) {
+            m.done = true;
+            if (m.kill) { this.cardRoot.remove(o); if (u.front.material !== this.blankMat) u.front.material.dispose(); }
+          }
+        }
+      }
+      const f = u.fl;
+      if (f && !f.done) {
+        active = true;
+        if (now >= f.t0) {
+          const t = Math.min(1, (now - f.t0) / f.dur), e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          u.inner.rotation.y = f.from + (f.to - f.from) * e;
+          u.inner.position.z = Math.sin(Math.PI * t) * 0.16;     // beim Umdrehen leicht anheben
+          if (t >= 1) { f.done = true; u.inner.position.z = 0; }
+        }
+      }
+    }
+    this.dying = this.dying.filter(o => !o.userData.mv.done);
+    return active;
+  },
+  clearCards() {
+    if (!this.cards3) return;
+    for (const o of [...this.cards3.values(), ...this.dying]) {
+      this.cardRoot.remove(o);
+      if (o.userData.front.material !== this.blankMat) o.userData.front.material.dispose();
+    }
+    this.cards3.clear(); this.dying = []; this.dirty = true;
+  }
+});
+
+/* =====================================================================
+   „KARTEN GROSS“: zeigt nur auf diesem iPad die eigenen Karten groß.
+   Es wird nichts gesendet – die anderen sehen davon nichts.
+   ===================================================================== */
+const BigCards = {
+  open: false, key: '', cur: [],
+  init() {
+    const ov = $('#bigcards');
+    $('#btn-big').onclick = e => { e.stopPropagation(); this.show(); };
+    let sx = 0, sy = 0, moved = false;
+    ov.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; moved = false; });
+    ov.addEventListener('pointermove', e => {
+      const w = window.innerWidth, h = window.innerHeight;
+      this.tilt((e.clientX - w / 2) / (w / 2), (e.clientY - h / 2) / (h / 2));
+      if (Math.hypot(e.clientX - sx, e.clientY - sy) > 14) moved = true;
+    });
+    ov.addEventListener('pointerup', () => { if (!moved) this.hide(); });
+  },
+  tilt(dx, dy) {
+    dx = Math.max(-1, Math.min(1, dx)); dy = Math.max(-1, Math.min(1, dy));
+    $('#bigcards .bc-row').style.transform = `rotateY(${dx * 16}deg) rotateX(${-dy * 11}deg)`;
+  },
+  hands(pub) {
+    const me = pub.P[Net.myId];
+    if (!me || pub.phase === 'over') return [];
+    if (pub.game === 'pk') {
+      const h = Net.hole;
+      return h && h.n === pub.handNo && h.c.length && me.inHand ? [h.c.slice()] : [];
+    }
+    return (me.hands || []).map(hd => hd.cards.filter(c => c >= 0)).filter(a => a.length);
+  },
+  sync(pub) {
+    const h = this.hands(pub), key = JSON.stringify(h), btn = $('#btn-big');
+    btn.classList.toggle('hidden', !h.length);
+    const sl = Table.slotOf[Net.myId];
+    if (h.length && sl) {
+      const q = View.p(sl.c[0] + 128, sl.c[1] + 22);
+      btn.style.left = Math.min(1120, q[0]) + 'px'; btn.style.top = Math.min(640, q[1]) + 'px';
+    }
+    this.cur = h;
+    if (!h.length) { if (this.open) this.hide(); this.key = ''; return; }
+    if (this.open && key !== this.key) this.render(h);
+    this.key = key;
+  },
+  show() {
+    if (!this.cur.length) return;
+    this.open = true; this.render(this.cur);
+    const ov = $('#bigcards'); ov.classList.remove('hidden'); void ov.offsetWidth; ov.classList.add('on');
+    this.tilt(0, 0); Sound.flip();
+  },
+  hide() {
+    if (!this.open) return;
+    this.open = false;
+    const ov = $('#bigcards'); ov.classList.remove('on');
+    setTimeout(() => { if (!this.open) ov.classList.add('hidden'); }, 260);
+  },
+  render(h) {
+    const row = $('#bigcards .bc-row'); row.innerHTML = ''; let i = 0;
+    for (const hand of h) {
+      const g = document.createElement('div'); g.className = 'bc-hand' + (hand.length > 2 ? ' many' : '');
+      for (const c of hand) {
+        const w = document.createElement('div'); w.className = 'bc-card'; w.style.animationDelay = (i++ * 90) + 'ms';
+        w.appendChild(CardArt.face(c, 2.5)); g.appendChild(w);
+      }
+      row.appendChild(g);
+    }
+  }
 };
 
 App.init();

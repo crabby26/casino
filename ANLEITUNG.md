@@ -137,6 +137,7 @@ const firebaseConfig = {
 - **Ton:** wird nach dem ersten Antippen aktiviert. Oben rechts 🔊/🔇 zum Umschalten. Kein Ton? Lautstärke am iPad prüfen.
 - **Emojis** 👍😂😱🔥💀 oben in der Mitte, **Chat** über 💬.
 - **🎥 Überblick / 🎥 Mein Platz** (oben rechts): schaltet die 3D-Kamera um – vom eigenen Platz aus oder schräg von oben auf den ganzen Tisch. Die Wahl merkt sich das iPad.
+- **Karten groß** (Knopf neben deinen Karten): zeigt deine eigenen Karten groß in der Mitte. Finger bewegen kippt sie leicht, Antippen schließt die Ansicht. Nur du siehst das – die anderen bekommen davon nichts mit.
 - **🏁** (nur Host): Spiel beenden und Rangliste zeigen. Danach „Neues Spiel“ → zurück in die Lobby.
 - **Verbindung weg / iPad gesperrt:** Nach ca. 8 Sekunden spielt bei Blackjack ein Bot für dich weiter, bei Poker wird automatisch geschoben bzw. gepasst. Wer die Seite wieder öffnet, tippt „Zurück an den Tisch“.
 - **Host geht weg:** Nach einigen Sekunden übernimmt automatisch der Spieler, der am längsten im Raum ist.
