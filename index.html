@@ -96,6 +96,12 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
   background:repeating-radial-gradient(circle at 30% 30%,rgba(255,255,255,.08) 0 1px,transparent 1px 3px)}
 #felt::after{content:'';position:absolute;inset:70px 90px;border-radius:50%;border:2px solid rgba(245,220,140,.18)}
 #felt-text{position:absolute;left:0;right:0;text-align:center;font:600 20px Georgia,serif;letter-spacing:5px;color:rgba(245,220,140,.22);white-space:pre-line;line-height:1.6}
+#gl{position:absolute;left:0;top:0;width:1180px;height:820px;display:block;z-index:0}
+#vignette{position:absolute;inset:0;pointer-events:none;display:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
+.is3d #vignette{display:block}
+.is3d #felt,.is3d #shoe,.is3d #dealer-lbl{display:none}
+.camfx .card,.camfx .seat,.camfx .bet,.camfx #pot,.camfx #dbtn,.camfx .val{transition:none!important}
+.ibtn.wide{width:auto;padding:0 14px;font-size:17px;font-weight:700;color:var(--gold2)}
 #topbar{position:absolute;left:0;right:0;top:0;height:56px;display:flex;align-items:center;gap:14px;padding:0 14px;
   background:linear-gradient(rgba(0,0,0,.85),rgba(0,0,0,.35));border-bottom:1px solid rgba(212,175,55,.25);z-index:60}
 .tb-left{flex:1;display:flex;align-items:center;gap:14px;font-size:16px;color:#cfc6a8;min-width:0;white-space:nowrap;overflow:hidden}
@@ -109,15 +115,15 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 #chat-badge.on{display:block}
 
 /* Sitzplätze */
-.seat{position:absolute;width:178px;height:64px;transform:translate(-50%,-50%);z-index:20;transition:opacity .4s}
-.seat .box{position:absolute;inset:0;border-radius:32px;background:linear-gradient(#1f1f1f,#0b0b0b);border:2px solid #5d4c21;box-shadow:0 6px 16px rgba(0,0,0,.65);transition:border-color .3s,box-shadow .3s}
+.seat{position:absolute;width:206px;height:72px;transform:translate(-50%,-50%);z-index:20;transition:opacity .4s}
+.seat .box{position:absolute;inset:0;border-radius:36px;background:linear-gradient(rgba(28,28,28,.94),rgba(6,6,6,.94));border:2px solid #5d4c21;box-shadow:0 6px 16px rgba(0,0,0,.65);transition:border-color .3s,box-shadow .3s}
 .av{flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 26px Georgia,serif;color:#2b1d05;
   background:radial-gradient(circle at 35% 30%,#fff1bf,#d4af37 55%,#6d5316);box-shadow:inset 0 -3px 6px rgba(0,0,0,.35)}
 .av.bot{background:radial-gradient(circle at 35% 30%,#e9eef5,#8aa0bb 55%,#3b4a60)}
-.seat .av{position:absolute;left:4px;top:4px;width:56px;height:56px}
-.seat .nm{position:absolute;left:68px;right:12px;top:8px;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.seat .ch{position:absolute;left:68px;right:8px;top:33px;font-size:17px;color:var(--gold2);font-weight:700;white-space:nowrap}
-.seat .tag{position:absolute;left:50%;top:-16px;transform:translateX(-50%);padding:2px 12px;border-radius:12px;font-size:14px;font-weight:700;
+.seat .av{position:absolute;left:5px;top:5px;width:62px;height:62px;font-size:29px}
+.seat .nm{position:absolute;left:76px;right:14px;top:9px;font-size:20px;font-weight:700;color:#fff;text-shadow:0 1px 2px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seat .ch{position:absolute;left:76px;right:10px;top:37px;font-size:20px;color:#ffe189;font-weight:800;text-shadow:0 1px 2px #000;white-space:nowrap}
+.seat .tag{position:absolute;left:50%;top:-18px;transform:translateX(-50%);padding:3px 14px;border-radius:14px;font-size:16px;font-weight:700;
   background:#151515;border:1px solid var(--gold3);color:#f3ead0;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.5)}
 .seat .tag:empty{display:none}
 .seat .tag.good{background:#0f5130;border-color:#58d28f}.seat .tag.bad{background:#5a1216;border-color:#e0646a}
@@ -164,20 +170,20 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .bet{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;z-index:8;transition:left .4s,top .4s}
 .bet .stack{position:relative;width:32px;height:40px}
 .bet .stack .chip{position:absolute;left:0}
-.bet .amt{margin-top:2px;padding:1px 10px;border-radius:10px;background:rgba(0,0,0,.65);font-size:15px;font-weight:700;color:var(--gold2);white-space:nowrap}
+.bet .amt{margin-top:2px;padding:2px 11px;border-radius:11px;background:rgba(0,0,0,.82);border:1px solid rgba(245,220,140,.45);font-size:18px;font-weight:700;color:var(--gold2);white-space:nowrap}
 .pop{animation:pop .35s ease-out}
 @keyframes pop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
 .val{position:absolute;transform:translate(-50%,-50%);z-index:30;min-width:38px;padding:2px 9px;border-radius:12px;text-align:center;
-  background:#111;border:2px solid var(--gold3);font-size:16px;font-weight:800;color:#fff;white-space:nowrap}
+  background:rgba(10,10,10,.92);border:2px solid var(--gold3);font-size:19px;font-weight:800;color:#fff;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.6)}
 .val.bust,.val.lose{background:#6a1218;border-color:#e0646a}
 .val.win,.val.bj{background:#0f5a34;border-color:#61cf8e}
 .val.push{background:#3a3a3a;border-color:#aaa}
 .val.act{border-color:var(--gold2);box-shadow:0 0 12px rgba(245,220,140,.8)}
 #pot{position:absolute;left:590px;top:255px;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;padding:6px 18px 6px 8px;
-  border-radius:24px;background:rgba(0,0,0,.55);border:1px solid rgba(212,175,55,.5);font-size:20px;font-weight:700;color:var(--gold2);z-index:9;transition:opacity .3s}
+  border-radius:26px;background:rgba(0,0,0,.78);border:1px solid rgba(212,175,55,.7);font-size:24px;font-weight:800;color:#ffe189;z-index:9;transition:opacity .3s;white-space:nowrap}
 #dbtn{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ddd 60%,#999);
   color:#111;font:800 17px/34px Georgia,serif;text-align:center;box-shadow:0 3px 6px rgba(0,0,0,.6);z-index:22;transition:left .6s ease,top .6s ease}
-#shoe{position:absolute;left:1075px;top:140px;width:86px;height:64px;transform:translate(-50%,-50%) rotate(-8deg);border-radius:10px;
+#shoe{position:absolute;left:760px;top:150px;width:86px;height:64px;transform:translate(-50%,-50%) rotate(-8deg);border-radius:10px;
   background:linear-gradient(#3a2212,#1d1008);border:2px solid #a88330;box-shadow:0 6px 14px rgba(0,0,0,.6);z-index:6}
 #shoe::after{content:'';position:absolute;left:8px;right:8px;top:8px;height:30px;border-radius:4px;background:#7c1222;border:2px solid #f6f0e2}
 #dealer-lbl{position:absolute;left:590px;top:96px;transform:translate(-50%,-50%);font:700 15px Georgia,serif;letter-spacing:4px;color:rgba(245,220,140,.8);z-index:9}
@@ -338,6 +344,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:42px;heigh
         <button data-e="👍">👍</button><button data-e="😂">😂</button><button data-e="😱">😱</button><button data-e="🔥">🔥</button><button data-e="💀">💀</button>
       </div>
       <div class="tb-right">
+        <button class="ibtn wide hidden" id="btn-view">🎥 Überblick</button>
         <button class="ibtn" id="btn-sound">🔊</button>
         <button class="ibtn" id="btn-chat">💬<i id="chat-badge"></i></button>
         <button class="ibtn hidden" id="btn-end">🏁</button>
@@ -1225,6 +1232,7 @@ function fitStage() {
   if (a && a.tagName === 'INPUT' && a.type !== 'range') return;              // Tastatur offen: nicht neu skalieren
   const W = window.innerWidth, H = window.innerHeight, s = Math.min(W / 1180, H / 820);
   $('#stage').style.transform = `translate(${(W - 1180 * s) / 2}px,${(H - 820 * s) / 2}px) scale(${s})`;
+  if (typeof View !== 'undefined') View.resize(s);
 }
 
 const App = {
@@ -1286,6 +1294,9 @@ const App = {
       if (Date.now() - this.lastEmote < 700) return; this.lastEmote = Date.now(); Net.emote(b.dataset.e);
     });
     Table.init();
+    $('#btn-view').onclick = () => View.toggle();
+    View.init();
+    fitStage();
   },
   saved() { try { const r = JSON.parse(localStorage.getItem('gc_room') || 'null'); return r && Date.now() - r.t < 8 * 3600e3 ? r : null; } catch (e) { return null; } },
   checkRejoin() {
@@ -1399,7 +1410,7 @@ const SLOTS = {   // s = Sitz, c = Karten, b = Einsatz
   BL: { s: [215, 585], c: [300, 492], b: [385, 430] },
   L:  { s: [108, 362], c: [248, 362], b: [345, 372] },
   TL: { s: [300, 128], c: [300, 226], b: [385, 292] },
-  T:  { s: [590, 112], c: [748, 112], b: [590, 192] },
+  T:  { s: [590, 112], c: [590, 205], b: [690, 212] },
   TR: { s: [880, 128], c: [880, 226], b: [795, 292] },
   R:  { s: [1072, 362], c: [932, 362], b: [835, 372] },
   BR: { s: [965, 585], c: [880, 492], b: [795, 430] }
@@ -1456,6 +1467,7 @@ const Table = {
 
   renderStatic(pub) {
     const pk = pub.game === 'pk';
+    View.setTable(pub.game, pub.seats.length);
     $('#felt-text').style.top = (pk ? 340 : 310) + 'px';
     $('#felt-text').textContent = pk ? "GRAND CASINO\nTEXAS HOLD'EM · NO LIMIT" : 'BLACKJACK ZAHLT 3 ZU 2\nDEALER ZIEHT BIS 16 · STEHT AB 17';
     $('#shoe').classList.toggle('hidden', pk); $('#dealer-lbl').classList.toggle('hidden', pk);
@@ -1467,13 +1479,15 @@ const Table = {
     if (pk) {
       const tot = (pub.pot || 0) + pub.seats.reduce((s, id) => s + (pub.P[id].bet || 0), 0);
       potEl.classList.toggle('hidden', tot <= 0);
-      potEl.innerHTML = `<div class="chip" style="--c:#c3141c;width:28px;height:28px"></div>Pot: ${fmt(tot)}`;
+      potEl.innerHTML = `<div class="chip" style="--c:#c3141c;width:30px;height:30px"></div>Pot: ${fmt(tot)}`;
+      const pp = View.p(POT_POS[0], POT_POS[1]), bp = View.p(590, 345);
+      potEl.style.left = pp[0] + 'px'; potEl.style.top = Math.min(pp[1], bp[1] - 43 * View.cs(bp[2]) - 24) + 'px';
     } else potEl.classList.add('hidden');
     // Dealer-Button
     const d = $('#dbtn');
     if (pk && pub.button >= 0 && pub.phase !== 'over') {
       const sl = this.slotOf[pub.seats[pub.button]];
-      d.classList.remove('hidden'); d.style.left = (sl.s[0] + 76) + 'px'; d.style.top = (sl.s[1] - 36) + 'px';
+      d.classList.remove('hidden'); const dp = View.p(sl.s[0] + 88, sl.s[1] - 40); d.style.left = dp[0] + 'px'; d.style.top = dp[1] + 'px';
     } else d.classList.add('hidden');
     // Banner
     const msg = pub.phase === 'over' ? '' : (pub.msg || '');
@@ -1540,7 +1554,7 @@ const Table = {
           x0 += widths[hi] + gap;
         });
       }
-      this.syncCards(items, [1075, 140]);
+      this.syncCards(items, [760, 150]);
     }
     this.syncVals(vals);
   },
@@ -1549,11 +1563,11 @@ const Table = {
     for (const it of items) {
       seen.add(it.key);
       let el = this.cards.get(it.key);
-      const tf = `translate(${it.x - 30}px,${it.y - 43}px) rotate(${it.r || 0}deg) scale(${it.s})`;
+      const q = View.p(it.x, it.y), tf = `translate(${q[0] - 30}px,${q[1] - 43}px) rotate(${it.r || 0}deg) scale(${it.s * View.cs(q[2])})`;
       if (!el) {
         el = document.createElement('div'); el.className = 'card down';
         el.innerHTML = '<div class="ci"><div class="cf front"></div><div class="cf back"></div></div>';
-        el.style.transform = `translate(${origin[0] - 30}px,${origin[1] - 43}px) rotate(-25deg) scale(.55)`; el.style.opacity = '0';
+        const o = View.p(origin[0], origin[1]); el.style.transform = `translate(${o[0] - 30}px,${o[1] - 43}px) rotate(-25deg) scale(.55)`; el.style.opacity = '0';
         $('#layer-cards').appendChild(el); this.cards.set(it.key, el); el._c = -2;
         const delay = nNew++ * 0.16; el.style.transitionDelay = delay + 's';
         void el.offsetWidth;
@@ -1578,7 +1592,7 @@ const Table = {
     for (const it of items) {
       seen.add(it.key); let el = this.vals.get(it.key);
       if (!el) { el = document.createElement('div'); $('#layer-bets').appendChild(el); this.vals.set(it.key, el); }
-      el.className = 'val ' + it.cls; el.style.left = it.x + 'px'; el.style.top = it.y + 'px';
+      el.className = 'val ' + it.cls; const q = View.p(it.x, it.y); el.style.left = q[0] + 'px'; el.style.top = q[1] + 'px';
       if (el.textContent !== String(it.text)) el.textContent = it.text;
     }
     for (const [k, el] of this.vals) if (!seen.has(k)) { el.remove(); this.vals.delete(k); }
@@ -1600,7 +1614,8 @@ const Table = {
         el.innerHTML = '<div class="box"></div><div class="av"></div><div class="nm"></div><div class="ch"></div><div class="tag"></div><div class="off">📡</div><div class="tb"><i></i></div>';
         $('#layer-seats').appendChild(el); this.seats.set(id, el);
       }
-      el.style.left = sl.s[0] + 'px'; el.style.top = sl.s[1] + 'px';
+      const q = View.seatP(sl.s[0], sl.s[1]); el.style.left = Math.max(108, Math.min(1072, q[0])) + 'px'; el.style.top = Math.max(100, Math.min(662, q[1])) + 'px';
+      el.style.transform = `translate(-50%,-50%) scale(${Math.max(0.82, Math.min(1, q[2] * 1.3))})`;
       const av = el.querySelector('.av'); av.className = 'av' + (p.bot ? ' bot' : '');
       av.textContent = p.bot ? (p.emoji || '🤖') : (p.name || '?')[0].toUpperCase();
       el.querySelector('.nm').textContent = p.name + (id === Net.myId ? ' (du)' : '');
@@ -1643,7 +1658,7 @@ const Table = {
     for (const it of items) {
       seen.add(it.key); let el = this.bets.get(it.key);
       if (!el) { el = document.createElement('div'); el.className = 'bet pop'; $('#layer-bets').appendChild(el); this.bets.set(it.key, el); }
-      el.style.left = it.pos[0] + 'px'; el.style.top = it.pos[1] + 'px';
+      const q = View.p(it.pos[0], it.pos[1]); el.style.left = q[0] + 'px'; el.style.top = q[1] + 'px';
       if (el._amt !== it.amt) { el._amt = it.amt; el.innerHTML = chipStack(it.amt) + `<div class="amt">${fmt(it.amt)}</div>`; }
     }
     for (const [k, el] of this.bets) if (!seen.has(k)) { el.remove(); this.bets.delete(k); }
@@ -1680,6 +1695,7 @@ const Table = {
   },
   flyChips(a, b, n, delay) {
     if (!a || !b) return;
+    a = View.p(a[0], a[1]); b = View.p(b[0], b[1]);
     setTimeout(() => Sound.chip(Math.min(n, 4)), delay);
     for (let i = 0; i < n; i++) {
       const el = document.createElement('div'); el.className = 'chip fchip';
@@ -1693,6 +1709,7 @@ const Table = {
     }
   },
   confetti(p, n) {
+    p = View.p(p[0], p[1]);
     const cols = ['#f5dc8c', '#d4af37', '#ffffff', '#e0464d', '#4fd18b', '#6aa8ff'];
     for (let i = 0; i < n; i++) {
       const el = document.createElement('div'); el.className = 'conf'; el.style.background = cols[i % cols.length];
@@ -1705,13 +1722,13 @@ const Table = {
   bigText(t) { const el = document.createElement('div'); el.className = 'bigwin goldtxt'; el.textContent = t; $('#layer-fx').appendChild(el); setTimeout(() => el.remove(), 2500); },
   emote(pid, e) {
     if (App.screen !== 'game' || !this.slotOf[pid]) return;
-    const s = this.slotOf[pid].s, el = document.createElement('div'); el.className = 'emo'; el.textContent = e;
+    const s = View.p(this.slotOf[pid].s[0], this.slotOf[pid].s[1]), el = document.createElement('div'); el.className = 'emo'; el.textContent = e;
     el.style.left = s[0] + 'px'; el.style.top = (s[1] - 70) + 'px'; $('#layer-fx').appendChild(el);
     Sound.pop(); setTimeout(() => el.remove(), 2700);
   },
   bubble(pid, text) {
     if (App.screen !== 'game' || !this.slotOf[pid]) return;
-    const s = this.slotOf[pid].s, el = document.createElement('div'); el.className = 'say'; el.textContent = text.slice(0, 80);
+    const s = View.p(this.slotOf[pid].s[0], this.slotOf[pid].s[1]), el = document.createElement('div'); el.className = 'say'; el.textContent = text.slice(0, 80);
     el.style.left = s[0] + 'px'; el.style.top = (s[1] - 40) + 'px'; $('#layer-fx').appendChild(el); setTimeout(() => el.remove(), 4600);
   },
 
@@ -1863,6 +1880,285 @@ const Table = {
       }
     }
   }
+};
+
+/* =====================================================================
+   3D-ANSICHT (Three.js) – reine Darstellung, kennt keine Spielregeln.
+   Tisch-Koordinaten: 1 Welt-Einheit = 100 Layout-Pixel, Tischmitte = Layout (590, 380).
+   Fällt Three.js aus, bleibt automatisch der bisherige 2D-Tisch.
+   ===================================================================== */
+const THREE_URL = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const View = {
+  on3D: false, T: null, renderer: null, scene: null, cam: null, dirty: true, feltKey: '',
+  mode: localStorage.getItem('gc_view') === 'top' ? 'top' : 'seat',
+  anim: null, _v: null,
+  VIEWS: {
+    seat: { pos: [0, 5.2, 7.7], look: [0, 0, -0.75], fov: 47 },   // A: vom eigenen Platz, leicht schräg
+    top:  { pos: [0, 11.5, 4.2], look: [0, 0, 0.55], fov: 44 }    // B: Überblick von oben
+  },
+
+  init() {
+    const c = document.createElement('canvas'); c.id = 'gl';
+    $('#scr-game').insertBefore(c, $('#scr-game').firstChild);
+    const vg = document.createElement('div'); vg.id = 'vignette';
+    $('#scr-game').insertBefore(vg, c.nextSibling);
+    import(THREE_URL).then(T => {
+      try { this.setup(T, c); }
+      catch (e) { console.warn('3D aus:', e); this.fail(); }
+    }).catch(e => { console.warn('Three.js nicht geladen:', e); this.fail(); });
+  },
+  fail() { this.on3D = false; document.body.classList.remove('is3d'); const c = $('#gl'); if (c) c.remove(); },
+
+  /* ---------- Szene aufbauen ---------- */
+  setup(T, canvas) {
+    this.T = T;
+    const r = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap;
+    r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.1;
+    this.renderer = r;
+    const sc = this.scene = new T.Scene();
+    sc.background = new T.Color(0x060403);
+    sc.fog = new T.FogExp2(0x070504, 0.018);
+    this.cam = new T.PerspectiveCamera(40, 1180 / 820, 0.1, 200);
+    this.maxAniso = r.capabilities.getMaxAnisotropy();
+
+    // Licht: warme Lampe über dem Tisch + schwaches Grundlicht
+    sc.add(new T.HemisphereLight(0xffe7c4, 0x1a0c06, 0.45));
+    const spot = new T.SpotLight(0xffd9a6, 3.4, 0, 0.78, 0.65, 0);
+    spot.position.set(0, 11, 0.6); spot.target.position.set(0, 0, 0.2);
+    spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); spot.shadow.bias = -0.0004;
+    spot.shadow.camera.near = 5; spot.shadow.camera.far = 16;
+    sc.add(spot, spot.target);
+    const fill = new T.DirectionalLight(0xffeedd, 0.25); fill.position.set(0, 4, 10); sc.add(fill);
+
+    this.buildTable(T); this.buildRoom(T); this.buildProps(T);
+    this.on3D = true; document.body.classList.add('is3d');
+    $('#btn-view').classList.remove('hidden'); this.updateViewBtn();
+    this.setCam(this.VIEWS[this.mode], 1);
+    this.resize();
+    if (App.screen === 'game') Table.render();
+    const loop = () => { requestAnimationFrame(loop); this.frame(); };
+    loop();
+  },
+
+  canvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; },
+  tex(c, rep) {
+    const T = this.T, t = new T.CanvasTexture(c);
+    t.colorSpace = T.SRGBColorSpace; t.anisotropy = this.maxAniso;
+    if (rep) { t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rep[0], rep[1]); }
+    return t;
+  },
+  noiseTile(size, lo, hi) {
+    const c = this.canvas(size, size), x = c.getContext('2d'), d = x.createImageData(size, size);
+    for (let i = 0; i < d.data.length; i += 4) { const v = lo + Math.random() * (hi - lo); d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+    x.putImageData(d, 0, 0); return c;
+  },
+  ellipse(T, rx, rz, holeRx, holeRz) {
+    const s = new T.Shape(); s.absellipse(0, 0, rx, rz, 0, Math.PI * 2, false, 0);
+    if (holeRx) { const h = new T.Path(); h.absellipse(0, 0, holeRx, holeRz, 0, Math.PI * 2, true, 0); s.holes.push(h); }
+    return s;
+  },
+
+  buildTable(T) {
+    const g = new T.Group(); this.scene.add(g);
+    // Filz
+    this.feltCanvas = this.canvas(2048, 1169);
+    this.feltTex = this.tex(this.feltCanvas);
+    this.noise = this.noiseTile(128, 0, 255);
+    const fg = new T.ShapeGeometry(this.ellipse(T, 5.5, 3.14), 96);
+    const pos = fg.attributes.position, uv = fg.attributes.uv;
+    for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + 5.5) / 11, (pos.getY(i) + 3.14) / 6.28);
+    fg.rotateX(-Math.PI / 2);
+    const felt = new T.Mesh(fg, new T.MeshStandardMaterial({ map: this.feltTex, roughness: 0.96, metalness: 0 }));
+    felt.receiveShadow = true; g.add(felt);
+    this.drawFelt('pk', 2);
+
+    // Goldene Zierleiste am Filzrand
+    const trim = new T.Mesh(new T.ExtrudeGeometry(this.ellipse(T, 5.56, 3.2, 5.46, 3.1), { depth: 0.035, bevelEnabled: false, curveSegments: 96 }),
+      new T.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.85, roughness: 0.3, emissive: 0x3a2a08 }));
+    trim.rotation.x = -Math.PI / 2; trim.position.y = 0.0; g.add(trim);
+
+    // Gepolsterter Lederrand
+    const leatherTex = this.tex(this.noiseTile(256, 90, 140), [24, 24]);
+    const rail = new T.Mesh(new T.ExtrudeGeometry(this.ellipse(T, 6.05, 3.68, 5.72, 3.35),
+      { depth: 0.16, bevelEnabled: true, bevelThickness: 0.16, bevelSize: 0.17, bevelSegments: 6, curveSegments: 120 }),
+      new T.MeshStandardMaterial({ color: 0x24130a, roughness: 0.5, metalness: 0.05, bumpMap: leatherTex, bumpScale: 0.6 }));
+    rail.rotation.x = -Math.PI / 2; rail.position.y = 0.04; rail.castShadow = true; rail.receiveShadow = true; g.add(rail);
+
+    // Holzkante
+    const wc = this.canvas(1024, 64), wx = wc.getContext('2d');
+    wx.fillStyle = '#4a2612'; wx.fillRect(0, 0, 1024, 64);
+    for (let i = 0; i < 70; i++) { wx.strokeStyle = `rgba(${20 + Math.random() * 60},${8 + Math.random() * 25},0,${0.25 + Math.random() * 0.35})`; wx.lineWidth = 1 + Math.random() * 3; wx.beginPath(); const y = Math.random() * 64; wx.moveTo(0, y); wx.bezierCurveTo(300, y + Math.random() * 10 - 5, 700, y + Math.random() * 10 - 5, 1024, y); wx.stroke(); }
+    const wood = new T.MeshStandardMaterial({ map: this.tex(wc, [6, 1]), roughness: 0.38, metalness: 0.1 });
+    const edge = new T.Mesh(new T.ExtrudeGeometry(this.ellipse(T, 6.42, 4.05, 5.6, 3.24),
+      { depth: 0.3, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 3, curveSegments: 120 }), wood);
+    edge.rotation.x = -Math.PI / 2; edge.position.y = -0.33; edge.receiveShadow = true; g.add(edge);
+    const body = new T.Mesh(new T.ExtrudeGeometry(this.ellipse(T, 6.2, 3.85), { depth: 0.8, bevelEnabled: false, curveSegments: 64 }),
+      new T.MeshStandardMaterial({ color: 0x140a05, roughness: 0.7 }));
+    body.rotation.x = -Math.PI / 2; body.position.y = -1.15; g.add(body);
+    const foot = new T.Mesh(new T.CylinderGeometry(1.3, 1.8, 1.6, 32), new T.MeshStandardMaterial({ color: 0x0e0704, roughness: 0.6 }));
+    foot.position.y = -2.0; g.add(foot);
+  },
+
+  buildRoom(T) {
+    // Teppich
+    const cc = this.canvas(256, 256), cx = cc.getContext('2d');
+    cx.fillStyle = '#2a0a0c'; cx.fillRect(0, 0, 256, 256);
+    cx.strokeStyle = 'rgba(200,150,60,.35)'; cx.lineWidth = 3;
+    cx.beginPath(); cx.moveTo(128, 8); cx.lineTo(248, 128); cx.lineTo(128, 248); cx.lineTo(8, 128); cx.closePath(); cx.stroke();
+    cx.fillStyle = 'rgba(200,150,60,.25)'; cx.beginPath(); cx.arc(128, 128, 14, 0, Math.PI * 2); cx.fill();
+    const floor = new T.Mesh(new T.PlaneGeometry(140, 140), new T.MeshStandardMaterial({ map: this.tex(cc, [40, 40]), roughness: 0.95 }));
+    floor.rotation.x = -Math.PI / 2; floor.position.y = -2.8; floor.receiveShadow = true; this.scene.add(floor);
+
+    // Wände: dunkler Casino-Raum mit warmen, unscharfen Lichtern
+    const wc = this.canvas(2048, 512), w = wc.getContext('2d');
+    const gr = w.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, '#050302'); gr.addColorStop(0.45, '#1c120b'); gr.addColorStop(1, '#070403');
+    w.fillStyle = gr; w.fillRect(0, 0, 2048, 512);
+    for (let i = 0; i < 16; i++) {                                    // Bögen / Säulen
+      const x0 = i * 128 + 20; w.fillStyle = 'rgba(60,35,18,.5)'; w.fillRect(x0, 150, 88, 362);
+      const lg = w.createLinearGradient(x0, 0, x0 + 88, 0); lg.addColorStop(0, 'rgba(255,190,110,0)'); lg.addColorStop(0.5, 'rgba(255,190,110,.12)'); lg.addColorStop(1, 'rgba(255,190,110,0)');
+      w.fillStyle = lg; w.fillRect(x0, 150, 88, 362);
+    }
+    const blob = (x, y, r, col) => { const g2 = w.createRadialGradient(x, y, 0, x, y, r); g2.addColorStop(0, col); g2.addColorStop(1, 'rgba(0,0,0,0)'); w.fillStyle = g2; w.fillRect(x - r, y - r, r * 2, r * 2); };
+    const cols = ['rgba(255,196,110,.55)', 'rgba(255,170,80,.45)', 'rgba(255,230,170,.5)', 'rgba(220,60,70,.35)', 'rgba(150,90,255,.3)', 'rgba(80,160,255,.25)'];
+    for (let i = 0; i < 90; i++) blob(Math.random() * 2048, 120 + Math.random() * 260, 8 + Math.random() * 46, cols[i % 6 < 3 ? i % 3 : (Math.random() < 0.6 ? i % 3 : i % 6)]);
+    const wt = this.tex(wc); wt.wrapS = T.RepeatWrapping; wt.repeat.set(2, 1);
+    const wall = new T.Mesh(new T.CylinderGeometry(22, 22, 16, 48, 1, true), new T.MeshBasicMaterial({ map: wt, side: T.BackSide, fog: false, color: 0xffffff }));
+    wall.position.y = 5.2; this.scene.add(wall);
+
+    // Bokeh-Lichtpunkte im Raum
+    const bc = this.canvas(64, 64), b = bc.getContext('2d'), bg = b.createRadialGradient(32, 32, 0, 32, 32, 32);
+    bg.addColorStop(0, 'rgba(255,255,255,1)'); bg.addColorStop(0.35, 'rgba(255,255,255,.6)'); bg.addColorStop(1, 'rgba(255,255,255,0)');
+    b.fillStyle = bg; b.fillRect(0, 0, 64, 64);
+    const bt = this.tex(bc), bcol = [0xffc070, 0xffa850, 0xffe0a0, 0xff5060, 0xa070ff, 0x60b0ff];
+    for (let i = 0; i < 46; i++) {
+      const m = new T.SpriteMaterial({ map: bt, color: bcol[i % 6 < 3 ? i % 3 : (i % 2 ? i % 6 : 0)], transparent: true, opacity: 0.25 + Math.random() * 0.35, blending: T.AdditiveBlending, depthWrite: false, fog: false });
+      const s = new T.Sprite(m), a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.6, rr = 13 + Math.random() * 7;
+      s.position.set(Math.cos(a) * rr, -1.5 + Math.random() * 6, Math.sin(a) * rr);
+      const k = 0.5 + Math.random() * 1.8; s.scale.set(k, k, 1); this.scene.add(s);
+    }
+  },
+
+  buildProps(T) {
+    // Blackjack: Chip-Ablage des Dealers + Kartenschlitten
+    const g = this.bjProps = new T.Group(); this.scene.add(g);
+    const tray = new T.Mesh(new T.BoxGeometry(2.7, 0.1, 0.5), new T.MeshStandardMaterial({ color: 0x1a0d06, roughness: 0.5 }));
+    tray.position.set(0, 0.05, -2.78); tray.castShadow = true; g.add(tray);
+    const cols = [0xe8e8e8, 0xc3141c, 0x2a62c9, 0x1f8a4c, 0x1b1b1b, 0x7b3fb5, 0xe0a526, 0xc3141c];
+    cols.forEach((c, i) => {
+      const roll = new T.Mesh(new T.CylinderGeometry(0.135, 0.135, 0.42, 20), new T.MeshStandardMaterial({ color: c, roughness: 0.45 }));
+      roll.rotation.x = Math.PI / 2; roll.position.set(-1.12 + i * 0.32, 0.2, -2.78); roll.castShadow = true; g.add(roll);
+    });
+    const shoe = new T.Group();
+    const box = new T.Mesh(new T.BoxGeometry(0.9, 0.42, 0.62), new T.MeshStandardMaterial({ color: 0x2a160b, roughness: 0.45 }));
+    box.position.y = 0.21; box.castShadow = true; shoe.add(box);
+    const bc = this.canvas(128, 96), bx = bc.getContext('2d');
+    bx.fillStyle = '#f6f0e2'; bx.fillRect(0, 0, 128, 96); bx.fillStyle = '#7c1222'; bx.fillRect(8, 8, 112, 80);
+    bx.strokeStyle = '#d4af37'; bx.lineWidth = 3; bx.strokeRect(14, 14, 100, 68);
+    const back = new T.Mesh(new T.PlaneGeometry(0.66, 0.36), new T.MeshStandardMaterial({ map: this.tex(bc), roughness: 0.4 }));
+    back.position.set(0, 0.3, 0.315); back.rotation.x = -0.35; shoe.add(back);
+    shoe.position.set(1.7, 0, -2.3); shoe.rotation.y = -0.35; g.add(shoe);
+    g.visible = false;
+  },
+
+  /* ---------- Filz bedrucken (Gold-Linien & Schriften) ---------- */
+  setTable(game, n) {
+    if (!this.on3D) return;
+    const key = game + n; if (key === this.feltKey) return;
+    this.feltKey = key; this.drawFelt(game, n);
+    this.bjProps.visible = game === 'bj'; this.dirty = true;
+  },
+  drawFelt(game, n) {
+    const c = this.feltCanvas, x = c.getContext('2d'), W = c.width, H = c.height, S = W / 1100;
+    const L = (lx, ly) => [(lx - 40) * S, (ly - 66) * S];
+    const g = x.createRadialGradient(W / 2, H * 0.45, 40, W / 2, H / 2, W * 0.62);
+    g.addColorStop(0, '#2c9459'); g.addColorStop(0.55, '#1a6d40'); g.addColorStop(1, '#0b4024');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    x.globalAlpha = 0.13; x.fillStyle = x.createPattern(this.noise, 'repeat'); x.fillRect(0, 0, W, H); x.globalAlpha = 1;
+    const gold = a => `rgba(236,204,120,${a})`;
+    x.strokeStyle = gold(0.5); x.lineWidth = 4;
+    x.beginPath(); x.ellipse(W / 2, H / 2, 470 * S, 250 * S, 0, 0, Math.PI * 2); x.stroke();
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    if (game === 'pk') {
+      x.lineWidth = 3; x.strokeStyle = gold(0.55);
+      for (let i = -2; i <= 2; i++) { const [cx, cy] = L(590 + i * 68, 345); this.rrect(x, cx - 33 * S, cy - 46 * S, 66 * S, 92 * S, 8 * S); x.stroke(); }
+      x.fillStyle = gold(0.42); x.font = `bold ${30 * S}px Georgia, serif`;
+      let [tx, ty] = L(590, 432); x.fillText('G R A N D   C A S I N O', tx, ty);
+      x.font = `${15 * S}px Georgia, serif`; [tx, ty] = L(590, 459); x.fillText("TEXAS HOLD'EM  ·  NO LIMIT", tx, ty);
+      x.font = `${13 * S}px Georgia, serif`; x.fillStyle = gold(0.35); [tx, ty] = L(590, 282); x.fillText('P O T', tx, ty);
+    } else {
+      x.fillStyle = gold(0.6);
+      const [cx, cy] = L(590, 120);
+      this.arcText(x, 'BLACKJACK PAYS 3 TO 2', cx, cy, 215 * S, 26 * S, 'bold');
+      x.fillStyle = gold(0.45);
+      this.arcText(x, 'DEALER MUST STAND ON ALL 17s', cx, cy, 252 * S, 16 * S, '');
+      x.font = `bold ${16 * S}px Georgia, serif`; x.fillStyle = gold(0.45); const [dx, dy] = L(590, 104); x.fillText('D E A L E R', dx, dy);
+      const lay = LAYOUT.bj[Math.min(Math.max(n, 1), 6)] || [];
+      x.lineWidth = 3;
+      for (const k of lay) { const [bx, by] = L(SLOTS[k].b[0], SLOTS[k].b[1]); x.strokeStyle = gold(0.6); x.beginPath(); x.arc(bx, by, 30 * S, 0, Math.PI * 2); x.stroke(); x.strokeStyle = gold(0.25); x.beginPath(); x.arc(bx, by, 25 * S, 0, Math.PI * 2); x.stroke(); }
+    }
+    this.feltTex.needsUpdate = true; this.dirty = true;
+  },
+  rrect(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); },
+  arcText(x, text, cx, cy, r, size, weight) {
+    x.font = `${weight} ${size}px Georgia, serif`;
+    const sp = size * 0.18, ws = [...text].map(ch => x.measureText(ch).width + sp);
+    let a = Math.PI / 2 + ws.reduce((s, w) => s + w, 0) / r / 2;
+    for (let i = 0; i < ws.length; i++) {
+      const da = ws[i] / r, m = a - da / 2;
+      x.save(); x.translate(cx + Math.cos(m) * r, cy + Math.sin(m) * r); x.rotate(m - Math.PI / 2); x.fillText(text[i], 0, 0); x.restore();
+      a -= da;
+    }
+  },
+
+  /* ---------- Kamera ---------- */
+  setCam(v, t) {
+    const c = this.cam;
+    c.position.set(v.pos[0], v.pos[1], v.pos[2]); c.fov = v.fov;
+    c.lookAt(v.look[0], v.look[1], v.look[2]);
+    c.updateProjectionMatrix(); c.updateMatrixWorld(); this.dirty = true;
+  },
+  toggle() {
+    if (!this.on3D) return;
+    const from = this.anim ? this.current() : this.VIEWS[this.mode];
+    this.mode = this.mode === 'seat' ? 'top' : 'seat'; localStorage.setItem('gc_view', this.mode);
+    this.anim = { from, to: this.VIEWS[this.mode], t0: performance.now(), dur: 950 };
+    document.body.classList.add('camfx'); this.updateViewBtn();
+  },
+  current() { return this._cur || this.VIEWS[this.mode]; },
+  updateViewBtn() { const b = $('#btn-view'); if (b) b.textContent = this.mode === 'seat' ? '🎥 Überblick' : '🎥 Mein Platz'; },
+  frame() {
+    if (this.anim) {
+      const a = this.anim, t = Math.min(1, (performance.now() - a.t0) / a.dur), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const L = (p, q) => p.map((v, i) => v + (q[i] - v) * e);
+      this._cur = { pos: L(a.from.pos, a.to.pos), look: L(a.from.look, a.to.look), fov: a.from.fov + (a.to.fov - a.from.fov) * e };
+      this.setCam(this._cur);
+      if (App.screen === 'game' && Net.pub) Table.render();
+      if (t >= 1) { this.anim = null; this._cur = null; setTimeout(() => document.body.classList.remove('camfx'), 30); }
+    }
+    if (this.dirty && App.screen === 'game') { this.dirty = false; this.renderer.render(this.scene, this.cam); }
+  },
+  resize(scale) {
+    if (!this.on3D) return;
+    const pr = Math.min((window.devicePixelRatio || 1) * (scale || 1), 1.6);
+    this.renderer.setPixelRatio(pr); this.renderer.setSize(1180, 820, false); this.dirty = true;
+  },
+
+  /* ---------- Tisch-Punkt (Layout-Pixel) -> Bildschirm-Pixel ---------- */
+  p(x, y) {
+    if (!this.on3D) return [x, y, 1];
+    const v = this._v || (this._v = new this.T.Vector3()), X = (x - 590) / 100, Z = (y - 380) / 100;
+    v.set(X, 0.03, Z).project(this.cam);
+    const sx = (v.x + 1) * 590, sy = (1 - v.y) * 410;
+    v.set(X + 0.5, 0.03, Z).project(this.cam);
+    return [sx, sy, ((v.x + 1) * 590 - sx) / 50];
+  },
+  seatP(x, y) {                                          // Sitz-Schilder im 3D etwas nach außen rücken
+    if (!this.on3D) return this.p(x, y);
+    const dx = x - 590, dy = y - 380, d = Math.hypot(dx, dy) || 1, push = dy < 0 ? 100 : 30;
+    return this.p(x + dx / d * push, y + dy / d * push);
+  },
+  cs(k) { return Math.max(0.72, Math.min(1.3, k)); }   // Karten nie zu klein / zu groß
 };
 
 App.init();
