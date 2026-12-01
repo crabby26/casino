@@ -1024,13 +1024,18 @@ const Net = {
       return true;
     } catch (e) { console.error(e); return false; }
   },
+  cleanupOldRooms() {                                                        // Räume ohne Aktivität seit 24 h löschen
+    this.db.ref('rooms').orderByChild('meta/active').endAt(this.now() - 24 * 3600e3).limitToFirst(25).once('value')
+      .then(s => s.forEach(c => { c.ref.remove(); })).catch(() => { });
+  },
   async createRoom(name) {
+    this.cleanupOldRooms();
     for (let i = 0; i < 30; i++) {
       const code = String(1000 + Math.floor(Math.random() * 9000));
       const m = (await this.db.ref('rooms/' + code + '/meta').get()).val();
-      if (m && this.now() - (m.created || 0) < 12 * 3600e3) continue;       // Code ist noch belegt
+      if (m && this.now() - (m.active || m.created || 0) < 12 * 3600e3) continue;       // Code ist noch belegt
       await this.db.ref('rooms/' + code).set({
-        meta: { host: this.myId, game: 'poker', startChips: 1000, bots: true, size: 6, status: 'lobby', created: TS() },
+        meta: { host: this.myId, game: 'poker', startChips: 1000, bots: true, size: 6, status: 'lobby', created: TS(), active: TS() },
         players: { [this.myId]: { name, joined: this.now() } }
       });
       return this.enter(code, name);
@@ -1088,16 +1093,18 @@ const Net = {
   async leave() {
     const ref = this.ref, id = this.myId, m = this.meta;
     try {
-      if (m && m.host === id) {
-        if (Host.active) Host.publish();
-        const next = this.candidates().filter(x => x !== id)[0];
-        if (next) await ref.child('meta/host').set(next);
-        else if (m.status === 'lobby') { this.detach(); await ref.remove(); }
-      }
-      if (m && m.status === 'lobby') await ref.child('players/' + id).remove();
-      else await ref.child('players/' + id + '/left').set(true);
       this.presRef.onDisconnect().cancel();
-      await this.presRef.set({ on: false, t: TS() });
+      const others = Object.keys(this.players).filter(x => x !== id && !this.players[x].left);
+      if (!others.length) { this.detach(); await ref.remove(); }            // letzter echter Spieler: Raum löschen
+      else {
+        if (m && m.host === id) {
+          if (Host.active) Host.publish();
+          await ref.child('meta/host').set(this.candidates().filter(x => x !== id)[0] || others[0]);
+        }
+        if (m && m.status === 'lobby') await ref.child('players/' + id).remove();
+        else await ref.child('players/' + id + '/left').set(true);
+        await this.presRef.set({ on: false, t: TS() });
+      }
     } catch (e) { console.warn(e); }
     this.detach();
     localStorage.removeItem('gc_room');
@@ -1169,6 +1176,7 @@ const Host = {
     if (Net.meta && Net.meta.status === 'playing' && this.S && Logic.tick(this.S, now, this.env)) this.publish();
     if (now - this.lastPrune > 60000) {                                       // alte Emojis aufräumen
       this.lastPrune = now;
+      Net.ref.child('meta/active').set(TS());                                // "Raum ist noch aktiv"
       Net.ref.child('emotes').orderByChild('ts').endAt(now - 60000).once('value', s => s.forEach(c => { c.ref.remove(); }));
     }
   },

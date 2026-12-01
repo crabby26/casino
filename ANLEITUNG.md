@@ -40,6 +40,8 @@ Rechne mit etwa 15 Minuten. Kosten entstehen keine.
     ".read": false,
     ".write": false,
     "rooms": {
+      ".read": "query.orderByChild == 'meta/active' && query.limitToFirst <= 25",
+      ".indexOn": ["meta/active"],
       "$code": {
         ".read": true,
         ".write": true,
@@ -53,7 +55,7 @@ Rechne mit etwa 15 Minuten. Kosten entstehen keine.
 
 4. Klicke auf **„Veröffentlichen“** (*Publish*).
 
-Damit darf jeder, der die Seite öffnet, nur in Spielräume mit 4-stelligem Code schreiben – sonst nichts.
+Damit darf jeder, der die Seite öffnet, nur in Spielräume mit 4-stelligem Code schreiben – sonst nichts. Die Zeilen mit `meta/active` erlauben dem Spiel, Räume ohne Aktivität seit 24 Stunden automatisch zu löschen.
 
 ### A4. Deine Zugangsdaten holen
 1. Klicke links oben auf das **Zahnrad ⚙️** neben „Projektübersicht“ → **„Projekteinstellungen“**.
@@ -141,6 +143,7 @@ const firebaseConfig = {
 - Poker: Die Blinds steigen alle 10 Hände, damit das Spiel ein Ende findet.
 - Blackjack: 6 Decks, Dealer schaut bei Ass/Zehn nach Blackjack, Verdoppeln auch nach Teilen, geteilte Asse bekommen nur eine Karte, bis zu 4 Hände. Versicherung gibt es nicht.
 - Es wird nichts dauerhaft gespeichert, und es geht nur um Spielchips.
+- **Aufräumen:** Verlässt der letzte echte Spieler den Raum über 🚪/„Verlassen“, wird der Raum gelöscht. Räume, in denen 24 Stunden lang niemand war (z. B. weil alle Safari einfach geschlossen haben), löscht das Spiel automatisch, sobald jemand einen neuen Raum erstellt.
 
 **Grenzen (ehrlich gesagt)**
 - Max. 6 Spieler pro Raum. Beitreten geht nur in der Lobby (wer rausfliegt oder neu lädt, kommt aber wieder an seinen Platz).
