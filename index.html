@@ -66,7 +66,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .btn.blue{background:var(--blue);border-color:var(--blue-hi);color:var(--blue-tx)}
 .btn.big{height:70px;font-size:21px;min-width:210px}
 .btn.sm{height:46px;font-size:16px;min-width:0;padding:0 16px}
-.ibtn{height:42px;min-width:46px;padding:0 11px;border-radius:var(--r-sm);display:inline-flex;align-items:center;justify-content:center;gap:8px;
+.ibtn{height:42px;min-width:44px;padding:0 11px;border-radius:var(--r-sm);display:inline-flex;align-items:center;justify-content:center;gap:8px;
   background:var(--panel-2);border:1px solid var(--line);color:var(--text);position:relative;transition:background-color .15s,border-color .15s}
 .ibtn:active{background:var(--panel-3);border-color:var(--line-2)}
 .ibtn.wide{padding:0 14px;font:700 15px var(--font-ui);color:var(--gold-hi)}
@@ -132,17 +132,23 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .camfx .card,.camfx .seat,.camfx .bet,.camfx #pot,.camfx #dbtn,.camfx .val{transition:none!important}
 
 /* Obere Leiste */
-#topbar{position:absolute;left:0;right:0;top:0;height:58px;display:flex;align-items:center;gap:12px;padding:0 14px;
-  background:rgba(9,10,9,.95);border-bottom:1px solid var(--line);z-index:100;transform:translateZ(0)}
-.tb-left{flex:1;display:flex;align-items:center;gap:14px;min-width:0;white-space:nowrap;overflow:hidden}
-.pill{display:inline-flex;align-items:baseline;gap:7px;padding:7px 12px;border-radius:var(--r-sm);border:1px solid var(--line-2);
-  font:600 13px var(--font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
-.pill span{font:800 17px var(--font-ui);letter-spacing:.12em;color:var(--gold-hi)}
-#tb-info{font:600 15px var(--font-ui);color:var(--text-2);overflow:hidden;text-overflow:ellipsis}
-.tb-emo{display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line)}
-.tb-emo button{width:46px;height:38px;border-radius:9px;font-size:23px;line-height:38px;transition:transform .12s var(--ease),background-color .15s}
+#topbar{position:absolute;left:0;right:0;top:0;height:58px;display:flex;align-items:center;gap:16px;padding:0 14px 0 20px;
+  background:#0c0d0c;border-bottom:1px solid var(--line);z-index:100}
+.tb-left{flex:1;display:flex;flex-direction:column-reverse;align-items:flex-start;justify-content:center;gap:4px;min-width:0;white-space:nowrap;overflow:hidden}
+.pill{display:inline-flex;align-items:baseline;gap:6px;font:700 11px/1 var(--font-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--text-3)}
+.pill span{font:800 12px/1 var(--font-ui);letter-spacing:.16em;color:var(--gold-hi)}
+#tb-info{max-width:100%;font:700 16px/1.15 var(--font-ui);color:var(--text);overflow:hidden;text-overflow:ellipsis}
+.tb-emo{display:flex;gap:6px}
+.tb-emo button{width:42px;height:42px;border-radius:50%;font-size:22px;line-height:42px;background:var(--panel-2);border:1px solid rgba(255,255,255,.06);transition:transform .12s var(--ease),background-color .15s}
 .tb-emo button:active{transform:scale(.86);background:rgba(217,182,96,.22)}
-.tb-right{flex:1;display:flex;justify-content:flex-end;gap:8px}
+.tb-right{flex:1;display:flex;justify-content:flex-end;align-items:center;gap:8px;position:relative}
+.viewseg{display:flex;gap:2px;padding:3px;border-radius:11px;background:#080908;border:1px solid rgba(255,255,255,.08);margin-right:6px}
+.viewseg button{height:36px;padding:0 13px;border-radius:8px;font:700 14px var(--font-ui);color:var(--text-2);white-space:nowrap;transition:background-color .15s,color .15s}
+.viewseg button.on{background:var(--gold);color:var(--on-gold)}
+#menu{position:absolute;right:0;top:52px;width:250px;padding:6px;border-radius:14px;background:var(--panel);border:1px solid var(--line-2);box-shadow:var(--sh-2);z-index:130;display:flex;flex-direction:column;gap:2px}
+#menu button{display:flex;align-items:center;gap:12px;height:50px;padding:0 14px;border-radius:10px;font:600 16px var(--font-ui);color:var(--text);text-align:left}
+#menu button:active{background:var(--panel-3)}
+#menu #btn-leave{color:var(--red-tx)}
 #chat-badge{position:absolute;right:-6px;top:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--red);color:#fff;
   font:800 12px/20px var(--font-ui);font-style:normal;display:none;box-shadow:0 2px 4px rgba(0,0,0,.5)}
 #chat-badge.on{display:block}
@@ -201,12 +207,12 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .chip::before{content:'';position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.95) 0 14deg,transparent 14deg 45deg);
   -webkit-mask:radial-gradient(circle,transparent 0 60%,#000 61%);mask:radial-gradient(circle,transparent 0 60%,#000 61%)}
 .chip::after{content:'';position:absolute;inset:8px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.65)}
-.bet{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;z-index:8;transition:left .4s,top .4s}
+.bet{position:absolute;transform:translate(-50%,-24px);display:flex;flex-direction:column;align-items:center;z-index:8;transition:left .4s,top .4s}
 .bet .stack{position:relative;width:32px;height:40px}
 .bet .stack .chip{position:absolute;left:0}
 .bet .amt{margin-top:3px;padding:3px 9px;border-radius:7px;background:rgba(9,10,9,.9);border:1px solid var(--line-2);font:800 16px/1.1 var(--font-ui);color:var(--gold-hi);white-space:nowrap}
 .pop{animation:pop .35s ease-out}
-@keyframes pop{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+@keyframes pop{0%{transform:translate(-50%,-24px) scale(.3);opacity:0}100%{transform:translate(-50%,-24px) scale(1);opacity:1}}
 .val{position:absolute;transform:translate(-50%,-50%);z-index:30;min-width:40px;padding:4px 10px;border-radius:8px;text-align:center;
   background:rgba(9,10,9,.94);border:1px solid var(--line-2);font:800 17px/1.1 var(--font-ui);color:#fff;white-space:nowrap;box-shadow:var(--sh-1)}
 .val.bust,.val.lose{background:var(--red-bg);border-color:rgba(200,70,63,.8);color:var(--red-tx)}
@@ -240,7 +246,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 @keyframes bigwin{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-58%) scale(1.03)}}
 
 /* Steuerleiste unten */
-#bar{position:absolute;left:0;right:0;bottom:0;height:118px;display:flex;align-items:center;gap:20px;padding:0 20px;z-index:100;transform:translateZ(0);
+#bar{position:absolute;left:0;right:0;bottom:0;height:118px;display:flex;align-items:center;gap:20px;padding:0 20px;z-index:100;
   background:rgba(9,10,9,.96);border-top:1px solid var(--line);transition:box-shadow .3s,border-color .3s}
 #bar.myturn{border-top:2px solid var(--gold);background:rgba(20,18,12,.97)}
 #me-info{width:224px;flex:none;line-height:1.25}
@@ -283,7 +289,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;heigh
 .cm b{color:var(--gold-hi);font-weight:800}
 
 /* Spielende */
-#over{position:absolute;inset:0;z-index:120;transform:translateZ(0);background:rgba(4,5,4,.74);display:flex;align-items:center;justify-content:center}
+#over{position:absolute;inset:0;z-index:120;background:rgba(4,5,4,.74);display:flex;align-items:center;justify-content:center}
 .over-box{width:600px;padding:32px 36px;border-radius:20px;text-align:center;background:var(--panel);border:1px solid var(--line-2);box-shadow:var(--sh-2)}
 .over-box h2{font:700 48px/1.05 var(--font-display);margin-bottom:6px}
 .over-box .sub{color:var(--text-3);font:700 12px var(--font-ui);letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px}
@@ -380,11 +386,14 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:40px;heigh
         <button data-e="👍">👍</button><button data-e="😂">😂</button><button data-e="😱">😱</button><button data-e="🔥">🔥</button><button data-e="💀">💀</button>
       </div>
       <div class="tb-right">
-        <button class="ibtn wide hidden" id="btn-view" aria-label="Kamera umschalten"><svg class="i" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/></svg><span>Überblick</span></button>
+        <div class="viewseg hidden" id="btn-view" role="group" aria-label="Kamera"><button data-m="seat">Mein Platz</button><button data-m="top">Überblick</button></div>
         <button class="ibtn" id="btn-sound" aria-label="Ton an/aus"><svg class="i i-on" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="i i-off" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
         <button class="ibtn" id="btn-chat" aria-label="Chat"><svg class="i" viewBox="0 0 24 24"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5v-3.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z"/></svg><i id="chat-badge"></i></button>
-        <button class="ibtn hidden" id="btn-end" aria-label="Spiel beenden"><svg class="i" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.5h12l-2.5 4 2.5 4H5"/></svg></button>
-        <button class="ibtn" id="btn-leave" aria-label="Tisch verlassen"><svg class="i" viewBox="0 0 24 24"><path d="M14 4.5h4.5A1.5 1.5 0 0 1 20 6v12a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h10"/></svg></button>
+        <button class="ibtn" id="btn-menu" aria-label="Menü"><svg class="i" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></svg></button>
+        <div id="menu" class="hidden">
+          <button id="btn-end" class="hidden"><svg class="i" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.5h12l-2.5 4 2.5 4H5"/></svg>Spiel beenden</button>
+          <button id="btn-leave"><svg class="i" viewBox="0 0 24 24"><path d="M14 4.5h4.5A1.5 1.5 0 0 1 20 6v12a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="M10 8l-4 4 4 4"/><path d="M6 12h10"/></svg>Tisch verlassen</button>
+        </div>
       </div>
     </div>
 
@@ -1270,7 +1279,11 @@ function fitStage() {
   if (!p) { p = document.createElement('div'); p.id = 'sa-probe'; p.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)'; document.body.appendChild(p); }
   const cs = getComputedStyle(p), it = parseFloat(cs.paddingTop) || 0, ir = parseFloat(cs.paddingRight) || 0, ib = parseFloat(cs.paddingBottom) || 0, il = parseFloat(cs.paddingLeft) || 0;
   const W = window.innerWidth - il - ir, H = window.innerHeight - it - ib, s = Math.min(W / 1180, H / 820);
-  $('#stage').style.transform = `translate(${il + (W - 1180 * s) / 2}px,${it + (H - 820 * s) / 2}px) scale(${s})`;
+  const tx = il + (W - 1180 * s) / 2, ty = it + (H - 820 * s) / 2, st = $('#stage');
+  if ('zoom' in st.style) { st.style.transform = 'none'; st.style.zoom = s; st.style.left = (tx / s) + 'px'; st.style.top = (ty / s) + 'px'; }
+  else st.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
+  const y1 = ty + 58 * s, y2 = ty + 702 * s;                              // Ränder neben der Bühne farblich weiterführen
+  document.body.style.background = `linear-gradient(#0c0d0c 0,#0c0d0c ${y1}px,#040404 ${y1}px,#040404 ${y2}px,#090a09 ${y2}px)`;
   if (typeof View !== 'undefined') View.resize(s);
 }
 
@@ -1333,7 +1346,9 @@ const App = {
       if (Date.now() - this.lastEmote < 700) return; this.lastEmote = Date.now(); Net.emote(b.dataset.e);
     });
     Table.init();
-    $('#btn-view').onclick = () => View.toggle();
+    $('#btn-view').onclick = e => { const v = e.target.closest('button'); if (v && v.dataset.m !== View.mode) View.toggle(); };
+    $('#btn-menu').onclick = e => { e.stopPropagation(); $('#menu').classList.toggle('hidden'); };
+    document.addEventListener('click', e => { if (!e.target.closest('#btn-menu')) $('#menu').classList.add('hidden'); });
     View.init();
     fitStage();
   },
@@ -2163,7 +2178,7 @@ const View = {
     document.body.classList.add('camfx'); this.updateViewBtn();
   },
   current() { return this._cur || this.VIEWS[this.mode]; },
-  updateViewBtn() { const b = $('#btn-view span'); if (b) b.textContent = this.mode === 'seat' ? 'Überblick' : 'Mein Platz'; },
+  updateViewBtn() { document.querySelectorAll('#btn-view button').forEach(b => b.classList.toggle('on', b.dataset.m === this.mode)); },
   frame() {
     if (this.anim) {
       const a = this.anim, t = Math.min(1, (performance.now() - a.t0) / a.dur), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
